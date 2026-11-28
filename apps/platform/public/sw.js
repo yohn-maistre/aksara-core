@@ -1,5 +1,5 @@
 // Cache public application assets only. Never cache API, documents, audio or identity data.
-const VERSION = 'aksara-shell-v3';
+const VERSION = 'aksara-shell-v4';
 self.addEventListener('install', event => { self.skipWaiting(); event.waitUntil(caches.open(VERSION).then(c => c.addAll(['/','/aksara.svg','/manifest.webmanifest','/icon-192.png','/icon-512.png']))); });
 self.addEventListener('activate', event => event.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==VERSION).map(k=>caches.delete(k))))])));
 self.addEventListener('fetch', event => {
